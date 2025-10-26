@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Adeel Khan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, #fafafa 0%, #f1f5f9 100%);
+        }
+        .font-display { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #1e293b, #14b8a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #f59e0b;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #f59e0b;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(to bottom, #f59e0b, transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="font-display font-bold text-xl text-slate-800">
+                    <a href="index.html">Adeel Khan</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-slate-700 hover:text-amber-500 transition-colors">Home</a>
+                    <a href="about.html" class="nav-link text-amber-500 font-semibold">About</a>
+                    <a href="portfolio.html" class="nav-link text-slate-700 hover:text-amber-500 transition-colors">Portfolio</a>
+                    <a href="contact.html" class="nav-link text-slate-700 hover:text-amber-500 transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 bg-gradient-to-br from-slate-50 to-teal-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h1 class="font-display font-bold text-5xl md:text-6xl mb-6 gradient-text">About Me</h1>
+                    <p class="text-xl text-slate-600 mb-8 leading-relaxed">
+                        I'm a passionate software engineer with expertise in network monitoring solutions, 
+                        high-performance computing, and scalable system architecture. With 4+ years of 
+                        experience, I've built systems that process millions of data points and optimize 
+                        network performance for enterprise clients.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-amber-100 text-amber-800 px-4 py-2 rounded-full font-semibold">Go Developer</span>
+                        <span class="bg-teal-100 text-teal-800 px-4 py-2 rounded-full font-semibold">Network Specialist</span>
+                        <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full font-semibold">System Architect</span>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="relative">
+                        <img src="./resources/profile.jpg" alt="Adeel Khan" class="w-full max-w-md mx-auto rounded-lg shadow-lg">
+                        <div class="absolute -bottom-4 -right-4 bg-amber-500 text-white p-4 rounded-lg shadow-lg">
+                            <div class="text-2xl font-bold">4+</div>
+                            <div class="text-sm">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Timeline -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display font-bold text-4xl md:text-5xl mb-6 gradient-text">Professional Journey</h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    My career path in software engineering, from developing network monitoring solutions 
+                    to building high-performance data processing systems.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="space-y-12">
+                    <div class="timeline-item reveal">
+                        <div class="bg-slate-50 rounded-lg p-8 hover-lift cursor-pointer" onclick="toggleDetails('xflow')">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="font-display font-bold text-2xl text-slate-800">Senior Software Engineer</h3>
+                                    <p class="text-lg text-amber-600 font-semibold">XFlow Research Private Limited</p>
+                                </div>
+                                <span class="text-slate-500 font-mono">June 2022 - Present</span>
+                            </div>
+                            <p class="text-slate-600 mb-4">
+                                Leading development of high-performance network monitoring solutions and data capture systems. 
+                                Specialized in Go, DPDK, and real-time traffic analysis.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm">Golang</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">DPDK</span>
+                                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Network Monitoring</span>
+                            </div>
+                            <div id="xflow-details" class="hidden mt-6 pt-6 border-t border-slate-200">
+                                <h4 class="font-semibold text-lg mb-3">Key Achievements:</h4>
+                                <ul class="space-y-2 text-slate-600">
+                                    <li>• Built high-performance data capture server using Golang, Echo, and DPDK</li>
+                                    <li>• Optimized packet processing by 40%, increasing system efficiency</li>
+                                    <li>• Managed whitelisting solution processing 60,000 VoIP/VoLTE calls per second</li>
+                                    <li>• Developed Layer 4 traffic shaping tools, improving processing speed by 25%</li>
+                                    <li>• Reduced RTP traffic processing time by 15% using custom filtering module</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item reveal">
+                        <div class="bg-slate-50 rounded-lg p-8 hover-lift cursor-pointer" onclick="toggleDetails('capregsoft')">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="font-display font-bold text-2xl text-slate-800">Golang Developer</h3>
+                                    <p class="text-lg text-amber-600 font-semibold">Capregsoft Private Limited</p>
+                                </div>
+                                <span class="text-slate-500 font-mono">March 2022 - June 2022</span>
+                            </div>
+                            <p class="text-slate-600 mb-4">
+                                Led a team to deliver Golang projects under tight deadlines. Built firewall filtering 
+                                systems and clinic management solutions.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm">Golang</span>
+                                <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">AWS S3</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Docker</span>
+                            </div>
+                            <div id="capregsoft-details" class="hidden mt-6 pt-6 border-t border-slate-200">
+                                <h4 class="font-semibold text-lg mb-3">Key Achievements:</h4>
+                                <ul class="space-y-2 text-slate-600">
+                                    <li>• Led team to deliver Golang projects, meeting tight deadlines</li>
+                                    <li>• Built firewall filtering and clinic management systems using Golang</li>
+                                    <li>• Developed file storage solution using AWS S3 and deployed on EC2 via Docker</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item reveal">
+                        <div class="bg-slate-50 rounded-lg p-8 hover-lift cursor-pointer" onclick="toggleDetails('techavenue')">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="font-display font-bold text-2xl text-slate-800">Software Engineer</h3>
+                                    <p class="text-lg text-amber-600 font-semibold">Tech Avenue Private Limited</p>
+                                </div>
+                                <span class="text-slate-500 font-mono">March 2021 - March 2022</span>
+                            </div>
+                            <p class="text-slate-600 mb-4">
+                                Developed deep packet inspection solutions and real-time data processing systems. 
+                                Specialized in protocol parsing and ETL operations.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full text-sm">C</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Apache Kafka</span>
+                                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">ClickHouse</span>
+                            </div>
+                            <div id="techavenue-details" class="hidden mt-6 pt-6 border-t border-slate-200">
+                                <h4 class="font-semibold text-lg mb-3">Key Achievements:</h4>
+                                <ul class="space-y-2 text-slate-600">
+                                    <li>• Developed deep packet inspection solutions using C and Golang</li>
+                                    <li>• Created Kafka consumers for real-time data parsing and cleaning</li>
+                                    <li>• Implemented ZeroMQ for real-time data distribution</li>
+                                    <li>• Parsed RADIUS and IMAP protocols, extracting metadata through real-time ETL</li>
+                                    <li>• Increased data throughput by 500% with custom Bash automation solution</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display font-bold text-4xl md:text-5xl mb-6 gradient-text">Education & Background</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="reveal">
+                    <div class="bg-white rounded-lg p-8 shadow-lg hover-lift">
+                        <h3 class="font-display font-bold text-2xl mb-4 text-slate-800">Bachelor of Science in Computer Science</h3>
+                        <p class="text-lg text-amber-600 font-semibold mb-2">COMSATS University Islamabad</p>
+                        <p class="text-slate-500 mb-4">Wah Campus • September 2016 - June 2020</p>
+                        <p class="text-slate-600">
+                            Comprehensive computer science education covering algorithms, data structures, 
+                            software engineering, and network programming. Graduated with strong foundation 
+                            in system-level programming and software architecture.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <div class="bg-white rounded-lg p-8 shadow-lg hover-lift">
+                        <h3 class="font-display font-bold text-2xl mb-4 text-slate-800">Professional Development</h3>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-amber-500 pl-4">
+                                <h4 class="font-semibold text-slate-800">Network Programming</h4>
+                                <p class="text-slate-600 text-sm">Advanced TCP/IP, UDP, and network protocol implementation</p>
+                            </div>
+                            <div class="border-l-4 border-teal-500 pl-4">
+                                <h4 class="font-semibold text-slate-800">High-Performance Computing</h4>
+                                <p class="text-slate-600 text-sm">Parallel processing, memory optimization, and system architecture</p>
+                            </div>
+                            <div class="border-l-4 border-blue-500 pl-4">
+                                <h4 class="font-semibold text-slate-800">Cloud Technologies</h4>
+                                <p class="text-slate-600 text-sm">AWS services, containerization, and microservices architecture</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soft Skills -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display font-bold text-4xl md:text-5xl mb-6 gradient-text">Core Competencies</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="skill-card bg-gradient-to-br from-blue-50 to-teal-50 p-8 rounded-lg hover-lift reveal">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="font-display font-bold text-xl mb-3 text-slate-800">Team Leadership</h3>
+                    <p class="text-slate-600">Led teams in delivering Golang projects, ensuring timely completion and team success through effective coordination and mentorship.</p>
+                </div>
+                
+                <div class="skill-card bg-gradient-to-br from-amber-50 to-orange-50 p-8 rounded-lg hover-lift reveal">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="font-display font-bold text-xl mb-3 text-slate-800">Adaptability</h3>
+                    <p class="text-slate-600">Quickly master new technologies, integrating frameworks like Golang, Django, and DPDK into projects with minimal ramp-up time.</p>
+                </div>
+                
+                <div class="skill-card bg-gradient-to-br from-purple-50 to-pink-50 p-8 rounded-lg hover-lift reveal">
+                    <div class="text-4xl mb-4">⏰</div>
+                    <h3 class="font-display font-bold text-xl mb-3 text-slate-800">Time Management</h3>
+                    <p class="text-slate-600">Efficiently prioritize tasks to meet tight deadlines without sacrificing quality, consistently delivering projects on schedule.</p>
+                </div>
+                
+                <div class="skill-card bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-lg hover-lift reveal">
+                    <div class="text-4xl mb-4">🤝</div>
+                    <h3 class="font-display font-bold text-xl mb-3 text-slate-800">Collaboration</h3>
+                    <p class="text-slate-600">Worked closely with cross-functional teams to develop solutions and resolve complex technical challenges in network development.</p>
+                </div>
+                
+                <div class="skill-card bg-gradient-to-br from-red-50 to-rose-50 p-8 rounded-lg hover-lift reveal">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="font-display font-bold text-xl mb-3 text-slate-800">Critical Thinking</h3>
+                    <p class="text-slate-600">Optimized performance by applying logical analysis, achieving results like 40% efficiency improvements in packet processing systems.</p>
+                </div>
+                
+                <div class="skill-card bg-gradient-to-br from-indigo-50 to-blue-50 p-8 rounded-lg hover-lift reveal">
+                    <div class="text-4xl mb-4">🔧</div>
+                    <h3 class="font-display font-bold text-xl mb-3 text-slate-800">Problem-Solving</h3>
+                    <p class="text-slate-600">Tackled complex issues in network and application development, driving product performance enhancements through innovative solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="mb-6">
+                <h3 class="font-display font-bold text-2xl mb-2">Adeel Khan</h3>
+                <p class="text-slate-400">Senior Software Engineer</p>
+            </div>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="mailto:adeelkhanj07@gmail.com" class="text-slate-400 hover:text-amber-500 transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com/in/Adeel.Khan" target="_blank" class="text-slate-400 hover:text-amber-500 transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com" target="_blank" class="text-slate-400 hover:text-amber-500 transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="text-slate-400 text-sm">
+                © 2024 Adeel Khan. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+        });
+        
+        // Toggle timeline details
+        function toggleDetails(id) {
+            const details = document.getElementById(id + '-details');
+            const isHidden = details.classList.contains('hidden');
+            
+            // Hide all details first
+            document.querySelectorAll('[id$="-details"]').forEach(detail => {
+                detail.classList.add('hidden');
+            });
+            
+            // Show clicked detail if it was hidden
+            if (isHidden) {
+                details.classList.remove('hidden');
+                
+                // Smooth scroll to detail
+                setTimeout(() => {
+                    details.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'nearest'
+                    });
+                }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
